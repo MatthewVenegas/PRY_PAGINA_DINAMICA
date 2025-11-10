@@ -1,0 +1,149 @@
+<section class="signup-section" id="signup">
+            
+                  <!-- formulario -->
+            <div class="container px-4 px-lg-5 my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                <div class="card bg-dark text-white">
+                    <div class="card-body">
+                    <h4 class="card-title mb-3">Formulario de fans</h4>
+                    <p class="text-muted small">Únete al fanclub: déjanos tus datos y tu canción favorita.</p>
+
+                    <form id="fanForm" class="needs-validation" novalidate>
+                        <!-- nombre  -->
+                        <div class="mb-3">
+                        <label for="fanName" class="form-label">Nombre completo</label>
+                        <input type="text"
+                                class="form-control"
+                                id="fanName"
+                                name="fanName"
+                                placeholder="Ej. Marco Eduardo Hidalgo Díaz"
+                                pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{2,60}$"
+                                maxlength="60"
+                                required
+                                aria-describedby="fanNameHelp">
+                        <div id="fanNameHelp" class="form-text">Solo letras y espacios — 2 a 60 caracteres.</div>
+                        <div class="invalid-feedback">
+                            Por favor ingresa tu nombre (solo letras y espacios).
+                        </div>
+                        </div>
+
+                        <!-- email -->
+                        <div class="mb-3">
+                        <label for="fanEmail" class="form-label">Correo electrónico</label>
+                        <input type="email"
+                                class="form-control"
+                                id="fanEmail"
+                                name="fanEmail"
+                                placeholder="Ej. mavenegas@gmail.com"
+                                maxlength="100"
+                                required>
+                        <div class="invalid-feedback">Introduce un correo válido.</div>
+                        </div>
+
+                        <!-- password -->
+                        <div class="mb-3">
+                        <label for="fanPassword" class="form-label">Contraseña</label>
+                        <input type="password"
+                                class="form-control"
+                                id="fanPassword"
+                                name="fanPassword"
+                                placeholder="Mínimo 8 caracteres, una letra y un número"
+                                pattern="(?=.*\d)(?=.*[A-Za-z]).{8,}"
+                                maxlength="50"
+                                required
+                                aria-describedby="passHelp">
+                        <div id="passHelp" class="form-text">La contraseña debe tener al menos 8 caracteres, una letra y un número.</div>
+                        <div class="invalid-feedback">Contraseña no válida (mín. 8, letra + número).</div>
+                        </div>
+
+                        <div class="row g-3">
+                        <!-- edad -->
+                        <div class="col-md-6">
+                            <label for="fanAge" class="form-label">Edad</label>
+                            <input type="number"
+                                class="form-control"
+                                id="fanAge"
+                                name="fanAge"
+                                min="13"
+                                max="120"
+                                required>
+                            <div class="invalid-feedback">Introduce una edad válida (mín. 13).</div>
+                        </div>
+
+                        <!-- pais -->
+                        <div class="col-md-6">
+                            <label for="fanCountry" class="form-label">País</label>
+                            <select id="fanCountry" name="fanCountry" class="form-select" required>
+                            <option value="" selected disabled>Selecciona tu país</option>
+                            <option>Argentina</option>
+                            <option>Chile</option>
+                            <option>Colombia</option>
+                            <option>Ecuador</option>
+                            <option>España</option>
+                            <option>Estados Unidos</option>
+                            <option>Otro</option>
+                            </select>
+                            <div class="invalid-feedback">Selecciona tu país.</div>
+                        </div>
+                        </div>
+
+                        <!-- textarea -->
+                        <div class="mb-3 mt-3">
+                        <label for="fanMessage" class="form-label">¿Por qué te gusta Lana?</label>
+                        <textarea id="fanMessage"
+                                    name="fanMessage"
+                                    class="form-control"
+                                    rows="4"
+                                    maxlength="300"
+                                    placeholder="Comparte una anécdota o tu canción favorita"
+                                    required></textarea>
+                        <div class="form-text">Máx. 300 caracteres.</div>
+                        <div class="invalid-feedback">Cuéntanos por qué te gusta — no puede estar vacío.</div>
+                        </div>
+
+                        <!-- lista album fav -->
+                        <div class="mb-3">
+                        <label for="fanFavAlbum" class="form-label">Álbum favorito</label>
+                        <select id="fanFavAlbum" name="fanFavAlbum" class="form-select" required>
+                            <option value="" selected disabled>Selecciona un álbum</option>
+                            <option>Born to Die</option>
+                            <option>Ultraviolence</option>
+                            <option>Norman Fucking Rockwell!</option>
+                            <option>Honeymoon</option>
+                            <option>Lust for Life</option>
+                            <option>Blue Banisters</option>
+                            <option>Ocean Blvd</option>
+                            <option>Paradise</option>
+                            <option>Chemtrails Over the Country Club</option>
+                        </select>
+                        <div class="invalid-feedback">Selecciona un álbum.</div>
+                        </div>
+
+                        <!-- consentimiento -->
+                        <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="fanConsent" required>
+                        <label class="form-check-label" for="fanConsent">Acepto recibir novedades (newsletter) y que mis datos sean usados según la política de privacidad.</label>
+                        <div class="invalid-feedback">Debes aceptar para continuar.</div>
+                        </div>
+
+                        <!-- botones -->
+                        <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                        <button type="reset" class="btn btn-outline-light">Limpiar</button>
+                        </div>
+                    </form>
+
+                  
+                    <div id="fanSuccess" class="alert alert-success alert-dismissible fade mt-3" role="alert" style="display:none;">
+                        ¡Gracias! Tu inscripción como fan fue registrada.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                    </div>
+
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+
+    </section>

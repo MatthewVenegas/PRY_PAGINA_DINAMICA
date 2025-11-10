@@ -1,0 +1,148 @@
+:root{
+  --max-width: 1500px;
+  --cover-w: 300px;
+  --vinyl-w: 160px;
+  --panel-padding: 1.6rem;
+  --gap: 2rem;
+  --text-contrast: #ffffff;
+}
+
+/* Contenedor slide: 3 columnas centradas (cover | center | vinyl) */
+.album-slide{
+  width: 100%;
+  max-width: var(--max-width);
+  min-height: 62vh;
+  display: grid;
+  grid-template-columns: minmax(220px, var(--cover-w)) minmax(360px, 520px) minmax(160px, var(--vinyl-w));
+  gap: var(--gap);
+  align-items: center;
+  justify-content: center;
+  padding: var(--panel-padding);
+  margin: 0 auto;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  color: var(--text-contrast);
+}
+
+/* COLUMNAS */
+.col-cover { display:flex; align-items:center; justify-content:center; }
+.col-center { display:flex; align-items:center; justify-content:center; text-align:center; }
+.col-vinyl { display:flex; align-items:center; justify-content:center; }
+
+/* portada */
+.album-cover{
+  width: 100%;
+  max-width: var(--cover-w);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  object-fit: cover;
+}
+
+/* centro (info exactamente centrada) */
+.album-info { width: 100%; max-width: 520px; }
+.album-info h3{ font-size: 1.6rem; margin-bottom: .4rem; }
+.album-info p{ margin: 0 0 .6rem 0; opacity: .95; }
+
+/* controles */
+.album-controls{ display:flex; flex-direction:column; gap:.6rem; align-items:center; }
+.song-title{ font-weight:700; }
+
+/* vinilo */
+.album-video{
+  width: var(--vinyl-w);
+  height: var(--vinyl-w);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,0.03);
+}
+.album-video video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* evita que controles del carrusel queden sobre fondo blanco */
+.carousel-control-prev,
+.carousel-control-next{
+  width: 6%;
+  max-width: 72px;
+}
+
+/* ---------------- themes por álbum (no repetidos) ---------------- */
+
+/* Blue Banisters - café oscuro con matiz frío */
+.album-theme--blue {
+  background: linear-gradient(120deg, rgba(37,26,20,0.95), rgba(24,36,46,0.88));
+}
+
+/* Born to Die - azul nocturno con dorado suave */
+.album-theme--born {
+  background: linear-gradient(120deg, rgba(6,20,58,0.92), rgba(95,60,15,0.6));
+}
+
+/* Ultraviolence - grises oscuros */
+.album-theme--ultra {
+  background: linear-gradient(120deg, rgba(20,20,22,0.96), rgba(84,84,88,0.9));
+  color: #e8e8e8;
+}
+
+/* Norman Fucking Rockwell! - rojo obligatorio */
+.album-theme--nfr {
+  background: linear-gradient(120deg, rgba(160,20,20,0.98), rgba(95,15,15,0.85));
+  color: #fff7f7;
+}
+
+/* Honeymoon - violeta etéreo */
+.album-theme--honeymoon {
+  background: linear-gradient(120deg, rgba(28,14,38,0.94), rgba(95,55,95,0.78));
+}
+
+/* Chemtrails - grisáceo suave */
+.album-theme--chem {
+  background: linear-gradient(120deg, rgba(50,54,57,0.94), rgba(162,162,168,0.75));
+  color: #fffefb;
+}
+
+/* Lust for Life - azules claros */
+.album-theme--lust {
+  background: linear-gradient(120deg, rgba(190,215,235,0.96), rgba(110,150,190,0.86));
+  color: #081426;
+}
+
+/* Paradise - café claro (más claro que Blue Banisters) */
+.album-theme--paradise {
+  background: linear-gradient(120deg, rgba(220,195,160,0.95), rgba(190,150,110,0.78));
+  color: #081426;
+}
+
+/* Ocean Blvd - nostálgico verde-agua / arena */
+.album-theme--ocean {
+  background: linear-gradient(120deg, rgba(18,46,53,0.9), rgba(200,195,180,0.58));
+}
+
+.event-img {
+  width: 100%;
+  height: 350px; /* puedes ajustar entre 320–380px según te guste */
+  object-fit: cover; /* recorta pero mantiene proporción */
+  border-radius: 6px; /* opcional, suaviza bordes */
+}
+
+/* responsive: apilar y centrar en pantallas pequeñas */
+@media (max-width: 900px){
+  .album-slide{
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    min-height: auto;
+  }
+  .col-cover, .col-center, .col-vinyl{ justify-content:center; }
+  .album-cover{ width: 42%; margin: 0 auto; }
+  .album-video{ width: 96px; height: 96px; margin: 0 auto; }
+  .album-info h3{ font-size: 1.2rem; }
+}
